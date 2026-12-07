@@ -1,4 +1,5 @@
 .venv/
+.env
 logs/
 output/
 data/supply_chain.db

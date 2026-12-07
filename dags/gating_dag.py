@@ -31,7 +31,18 @@ def material_planning_gating():
 
         return export_csv()
 
-    load_to_sqlite() >> run_shortage_sql() >> save_report()
+    @task
+    def email_report(report_path: str) -> None:
+        from airflow.exceptions import AirflowSkipException
+
+        from report_email import send_report
+
+        if not send_report(report_path):
+            raise AirflowSkipException("Report email is disabled. Set REPORT_EMAIL_TO to enable it.")
+
+    report = save_report()
+    load_to_sqlite() >> run_shortage_sql() >> report
+    email_report(report)
 
 
 material_planning_gating()

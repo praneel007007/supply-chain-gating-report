@@ -40,9 +40,22 @@ Wait until the webserver is up (first start installs pandas and can take a few m
 - User: `admin`
 - Password: `admin`
 
-Turn on `material_planning_gating`, click **Trigger**. Three boxes should go green: load → SQL → save. The same CSV shows up in `output/`.
+Turn on `material_planning_gating` and click **Trigger**. The load, SQL, and save tasks write the CSV to `output/`. The final task emails the CSV if configured and shows as skipped otherwise.
 
 Stop with `docker compose down`.
+
+## Email the daily report
+
+Enable 2-Step Verification and create a [Google app password](https://myaccount.google.com/apppasswords) for the Gmail account that will send the report. Add these settings to a local `.env` file in the project root. Git ignores this file.
+
+```dotenv
+REPORT_EMAIL_TO=you@gmail.com
+# Optional. Defaults to REPORT_EMAIL_TO.
+REPORT_EMAIL_FROM=you@gmail.com
+REPORT_EMAIL_APP_PASSWORD=your-app-password
+```
+
+Run `docker compose up -d` to load the settings, then trigger the DAG in Airflow. The `email_report` task sends the CSV attachment after `save_report` succeeds.
 
 ## Interview one-liner
 

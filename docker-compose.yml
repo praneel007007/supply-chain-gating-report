@@ -8,6 +8,9 @@ services:
       AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
       AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "true"
+      REPORT_EMAIL_TO: "${REPORT_EMAIL_TO:-}"
+      REPORT_EMAIL_FROM: "${REPORT_EMAIL_FROM:-}"
+      REPORT_EMAIL_APP_PASSWORD: "${REPORT_EMAIL_APP_PASSWORD:-}"
     volumes:
       - ./dags:/opt/airflow/dags
       - ./data:/opt/airflow/data
