@@ -1,0 +1,11 @@
+part_id,part_name,qty_per_car
+BAT-CELL,Battery Cell,2
+SEAT-FRT,Front Seat,2
+SEAT-RR,Rear Seat,1
+DISP-15,Center Display,1
+INV-DRIVE,Drive Inverter,1
+HARN-MAIN,Main Harness,1
+BRAKE-CAL,Brake Caliper,4
+TIRE-19,19in Tire,4
+GLASS-WS,Windshield,1
+ECU-BODY,Body Controller,1

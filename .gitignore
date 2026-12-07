@@ -1,0 +1,9 @@
+.venv/
+logs/
+output/
+data/supply_chain.db
+__pycache__/
+*.pyc
+.DS_Store
+airflow.db
+airflow.cfg
