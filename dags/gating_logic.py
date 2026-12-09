@@ -99,7 +99,6 @@ def export_csv() -> str:
     return str(out_path)
 
 
-# run the report without airflow
 def run_all() -> str:
     load_csvs()
     run_sql_report()
