@@ -1,5 +1,3 @@
-"""Load CSVs into SQLite, run shortage SQL, write the gating report."""
-
 from __future__ import annotations
 
 import os
@@ -41,6 +39,7 @@ ORDER BY qty_short DESC, max_cars ASC
 """
 
 
+# rebuild the database from the input csvs
 def load_csvs() -> str:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     if DB_PATH.exists():
@@ -62,6 +61,7 @@ def load_csvs() -> str:
     return str(DB_PATH)
 
 
+# run the query and flag the limiting parts
 def run_sql_report() -> str:
     conn = sqlite3.connect(DB_PATH)
     try:
@@ -75,6 +75,7 @@ def run_sql_report() -> str:
     return str(DB_PATH)
 
 
+# write the csv and log the gate
 def export_csv() -> str:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
@@ -98,6 +99,7 @@ def export_csv() -> str:
     return str(out_path)
 
 
+# run the report without airflow
 def run_all() -> str:
     load_csvs()
     run_sql_report()

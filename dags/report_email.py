@@ -1,5 +1,3 @@
-"""Send the generated report through Gmail SMTP when configured."""
-
 import csv
 import os
 import smtplib
@@ -8,6 +6,7 @@ from email.message import EmailMessage
 from pathlib import Path
 
 
+# build the email summary by week
 def report_summary(report: Path) -> str:
     by_week = {}
     with report.open(newline="", encoding="utf-8") as csv_file:
@@ -58,6 +57,7 @@ def report_summary(report: Path) -> str:
     return "\n\n".join(summaries) or "The report contains no build-plan rows."
 
 
+# send the summary with the csv attached
 def send_report(report_path: str) -> bool:
     recipient = os.environ.get("REPORT_EMAIL_TO", "").strip()
     if not recipient:
